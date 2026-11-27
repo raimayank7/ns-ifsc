@@ -3,8 +3,8 @@
   --navy:#0B3B5B;--amber:#F5A524;--teal:#0E746A;
   --bg:#F6F8FB;--surface:#FFFFFF;--surface2:#EEF3F8;--ink:#0F1B2A;--soft:#4A5B6E;--line:#D9E2EC;
   --accent:#0B3B5B;--accent-ink:#FFFFFF;--link:#0B5F8F;--ok:#0F7A43;--bad:#B42318;--focus:#F5A524;--field:#FFFFFF;--field-line:#C5D2DF;
-  --font:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --font-head:'Plus Jakarta Sans',var(--font);--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --font:'Public Sans','Public Sans Fallback',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-head:'Plus Jakarta Sans','Jakarta Fallback',var(--font);--mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
   --r:12px;--shadow:0 1px 2px rgba(15,27,42,.06),0 6px 20px rgba(15,27,42,.06);
   color-scheme:light;
 }
@@ -17,6 +17,9 @@
   --accent:#7CC4F0;--accent-ink:#06263A;--link:#8CCBF3;--ok:#5FD39A;--bad:#FF9A8F;--field:#0E1926;--field-line:#2E4560;--teal:#5EEAD4;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);color-scheme:dark}
 
+/* fallback faces sized like the web fonts, so text does not re-wrap (and the page does not jump) when the fonts arrive */
+@font-face{font-family:'Public Sans Fallback';src:local('Arial'),local('Roboto'),local('Helvetica');size-adjust:103%}
+@font-face{font-family:'Jakarta Fallback';src:local('Arial Bold'),local('Arial'),local('Roboto'),local('Helvetica');size-adjust:88.4%}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--font);overflow-wrap:break-word}
@@ -138,4 +141,38 @@ details[open] summary{border-bottom:1px solid var(--line);margin-bottom:8px}
 .ft-end p{margin:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:60;font-weight:600;box-shadow:var(--shadow)}
 
+/* ===== phone layout (up to 600 px): thumb-size taps, tabs that fit, actions full width. Wider screens unchanged. ===== */
+@media (max-width:600px){
+  html{scroll-padding-top:12px}
+  .hd{position:static}
+  .nav:has(>a:nth-child(4)){display:grid;grid-template-columns:1fr 1fr}
+  .nav:has(>a:nth-child(4)) a{white-space:nowrap;min-height:44px}
+  .hd-in{min-height:52px;gap:4px 10px;padding-top:4px;padding-bottom:0}
+  .brand{min-height:44px}.brand .mk{height:32px}
+  .ic{width:44px;height:44px}
+  .nav{order:3;width:100%;margin:0 -4px;overflow:visible;flex-wrap:nowrap;gap:0;border-top:1px solid var(--line)}
+  .nav a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.2;min-height:46px;padding:4px 6px;font-size:.88rem;border-radius:0;border-bottom:3px solid transparent}
+  .nav a[aria-current]{background:none;border-bottom-color:var(--accent);color:var(--accent)}
+  .hero{padding-top:18px}
+  .finder{padding:14px;margin:14px 0;border-radius:14px}
+  .finder .btn,.fields .btn{width:100%}
+  .btn,.btn.sm{min-height:46px}
+  .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .acts .btn{width:100%}
+  .result{padding:14px}
+  .crumbs a{display:inline-block;padding:12px 2px;margin:-12px -2px}
+  .cols{columns:2;column-gap:12px}
+  .cols li{padding:0}
+  .cols li a{display:flex;align-items:center;min-height:44px;line-height:1.25}
+  .az{gap:6px}.az a{min-width:44px;min-height:44px}
+  .grid{grid-template-columns:1fr;gap:8px}
+  main p a,main dd a,.note a,main li>a:only-child:not([class]){padding-top:12px;padding-bottom:12px}
+  .grid a,.cols li a,.az a{padding-top:4px;padding-bottom:4px}
+  .ft-in{grid-template-columns:1fr 1fr;gap:6px 16px}
+  .ft-in a{display:flex;align-items:center;min-height:44px;padding:0}
+  .ft-end{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .ft-end a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .sp-promo a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+}
 @media print{.hd,.ft,.sponsor-slot,.finder,.acts,.crumbs{display:none!important}body{background:#fff;color:#000}}
