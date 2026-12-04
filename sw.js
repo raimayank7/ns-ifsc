@@ -1,4 +1,4 @@
-const CACHE = 'nsl-ifsc-bb529d2057', SHELL = ["/assets/site.css?v=5a17ce3758", "/assets/site.js?v=f609fe931c", "/icons/mark-light.webp", "/icons/mark-dark.webp"];
+const CACHE = 'nsl-ifsc-c69b4db887', SHELL = ["/assets/site.css?v=5a17ce3758", "/assets/site.js?v=fcb49c0d77", "/icons/mark-light.webp", "/icons/mark-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('nsl-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

@@ -79,6 +79,14 @@
     if (a && a.host !== location.host && !a.target) { a.target = '_blank'; a.rel = (a.rel ? a.rel + ' ' : '') + 'noopener'; }
   }, true);
 
+  /* inside the App's frame: Esc goes back to the App screen it came from (the App listens for {nsEsc:1}); the first Esc only leaves a box being typed in */
+  if (root.classList.contains('embed') && window.parent !== window) window.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|range|file|color|image)$/i.test(t.type)))) { t.blur(); return; }
+    e.preventDefault(); try { window.parent.postMessage({ nsEsc: 1 }, '*'); } catch (er) {}
+  });
+
   /* fetch the next page when a finger or the mouse rests on its link, so it opens without a wait (never on Save-Data or 2G) */
   var conn = navigator.connection || {}, seen = {};
   function warm(e) {
